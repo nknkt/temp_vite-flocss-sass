@@ -17,7 +17,7 @@ export default class ScrollActive {
       activeClass: options.activeClass || 'is-active',
       threshold: options.threshold !== undefined ? options.threshold : 0.5,
       once: options.once !== undefined ? options.once : true,
-      callback: options.callback || null
+      callback: options.callback || null,
     }
 
     // data属性から閾値を取得（優先）
@@ -34,12 +34,9 @@ export default class ScrollActive {
   init() {
     if (!this.element) return
 
-    this.observer = new IntersectionObserver(
-      this.handleIntersect.bind(this),
-      {
-        threshold: this.options.threshold
-      }
-    )
+    this.observer = new IntersectionObserver(this.handleIntersect.bind(this), {
+      threshold: this.options.threshold,
+    })
 
     this.observer.observe(this.element)
   }

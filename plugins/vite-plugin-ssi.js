@@ -79,7 +79,7 @@ export default function vitePluginSsi() {
       for (const ejsPath of findEjsFiles(root)) {
         const htmlPath = ejsPath.replace(/\.ejs$/, '.html')
         const template = readFileSync(ejsPath, 'utf-8')
-        const html = ejs.render(template, {}, { filename: ejsPath })
+        const html = ejs.render(template, {}, { filename: ejsPath }).replace(/[ \t]+$/gm, '')
         writeFileSync(htmlPath, html, 'utf-8')
         generatedFiles.push(htmlPath)
         const rel = ejsPath.replace(root + '/', '')

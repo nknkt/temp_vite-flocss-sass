@@ -1,15 +1,9 @@
 module.exports = {
   ignoreFiles: ['src/assets/styles/foundation/_destyle.scss'],
 
-  extends: [
-    'stylelint-config-standard-scss',
-    'stylelint-config-rational-order'
-  ],
+  extends: ['stylelint-config-standard-scss', 'stylelint-config-rational-order'],
 
-  plugins: [
-    'stylelint-declaration-block-no-ignored-properties',
-    '@stylistic/stylelint-plugin'
-  ],
+  plugins: ['stylelint-declaration-block-no-ignored-properties', '@stylistic/stylelint-plugin'],
 
   rules: {
     'plugin/declaration-block-no-ignored-properties': true,
@@ -24,8 +18,8 @@ module.exports = {
       'always',
       {
         except: ['first-nested'],
-        ignore: ['after-comment', 'blockless-after-same-name-blockless']
-      }
+        ignore: ['after-comment', 'blockless-after-same-name-blockless'],
+      },
     ],
 
     'color-named': 'never',
@@ -45,15 +39,15 @@ module.exports = {
     'selector-nested-pattern': null,
     'selector-class-pattern': null,
     'no-descending-specificity': null,
-    'keyframes-name-pattern': null
+    'keyframes-name-pattern': null,
   },
 
   overrides: [
     {
       files: ['**/object/utility/_hidden.scss'],
       rules: {
-        'declaration-no-important': null
-      }
-    }
-  ]
+        'declaration-no-important': null,
+      },
+    },
+  ],
 }

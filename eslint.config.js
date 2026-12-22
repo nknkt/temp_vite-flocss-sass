@@ -25,7 +25,7 @@ export default [
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
       'no-var': 'error',
-      'semi': ['error', 'never']
+      semi: ['error', 'never'],
     },
   },
 

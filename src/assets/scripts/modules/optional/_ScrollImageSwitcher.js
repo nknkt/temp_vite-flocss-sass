@@ -1,10 +1,10 @@
 /**
  * ScrollImageSwitcher - スクロール連動画像切り替え
  * テキストブロックのスクロール位置に応じて対応する画像を切り替える
- * 
+ *
  * @example
  * const switcher = new ScrollImageSwitcher(document.querySelector('.js-featureBlock'))
- * 
+ *
  * @example カスタム設定
  * const switcher = new ScrollImageSwitcher(
  *   document.querySelector('.js-customBlock'),
@@ -23,12 +23,12 @@ export default class ScrollImageSwitcher {
 
     // オプション設定
     this.options = {
-      textSelector: '.js-switchText',        // テキストブロックのセレクタ
-      imageSelector: '.js-switchImage',      // 画像のセレクタ
-      breakpoint: 768,                        // SPで無効化するブレークポイント
-      rootMargin: '-45% 0px -45% 0px',       // 画面のどの位置で切り替えるか
-      activeClass: 'is-active',              // 画像に付与するクラス
-      ...options
+      textSelector: '.js-switchText', // テキストブロックのセレクタ
+      imageSelector: '.js-switchImage', // 画像のセレクタ
+      breakpoint: 768, // SPで無効化するブレークポイント
+      rootMargin: '-45% 0px -45% 0px', // 画面のどの位置で切り替えるか
+      activeClass: 'is-active', // 画像に付与するクラス
+      ...options,
     }
 
     this.mql = window.matchMedia(`(max-width: ${this.options.breakpoint}px)`)
@@ -51,11 +51,11 @@ export default class ScrollImageSwitcher {
     const options = {
       root: null,
       rootMargin: this.options.rootMargin,
-      threshold: 0
+      threshold: 0,
     }
 
-    this.observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+    this.observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
           const index = Array.from(this.texts).indexOf(entry.target)
           if (index !== -1) {
@@ -65,7 +65,7 @@ export default class ScrollImageSwitcher {
       })
     }, options)
 
-    this.texts.forEach((text) => {
+    this.texts.forEach(text => {
       this.observer.observe(text)
     })
 
@@ -81,7 +81,7 @@ export default class ScrollImageSwitcher {
     if (index === this.currentIndex || !this.images[index]) return
 
     // すべての画像を非表示
-    this.images.forEach((img) => {
+    this.images.forEach(img => {
       img.classList.remove(this.options.activeClass)
     })
 
@@ -91,7 +91,7 @@ export default class ScrollImageSwitcher {
   }
 
   handleResize() {
-    this.mql.addEventListener('change', (e) => {
+    this.mql.addEventListener('change', e => {
       if (e.matches) {
         // SPに切り替わった場合、Observerを破棄
         if (this.observer) {
@@ -99,7 +99,7 @@ export default class ScrollImageSwitcher {
           this.observer = null
         }
         // すべての画像を非表示にリセット
-        this.images.forEach((img) => {
+        this.images.forEach(img => {
           img.classList.remove(this.options.activeClass)
         })
         this.currentIndex = -1

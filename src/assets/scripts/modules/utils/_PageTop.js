@@ -15,7 +15,7 @@ export default class PageTop {
     this.options = {
       showThreshold: options.showThreshold || 200,
       showClass: options.showClass || 'is-show',
-      lenis: options.lenis || null
+      lenis: options.lenis || null,
     }
 
     this.ticking = false
@@ -68,17 +68,15 @@ export default class PageTop {
     if (this.options.lenis) {
       this.options.lenis.scrollTo(0, {
         duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       })
     } else {
       // フォールバック: ネイティブスムーススクロール
-      const scrollRoot = 'scrollingElement' in document 
-        ? document.scrollingElement 
-        : document.documentElement
-      
+      const scrollRoot = 'scrollingElement' in document ? document.scrollingElement : document.documentElement
+
       scrollRoot.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: 'smooth',
       })
     }
   }

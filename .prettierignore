@@ -6,3 +6,5 @@ dist
 .DS_Store
 *.webp
 plugins/
+pnpm-lock.yaml
+.vscode/
