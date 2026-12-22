@@ -11,17 +11,19 @@ export default function vitePluginScriptToBody() {
     apply: 'build',
 
     transformIndexHtml(html) {
-      // headから scriptタグを抜き出す
+      // headから scriptタグを行ごと抜き出し、抜いた後に残る空白だけの行を消す
       const scriptTags = []
-      const cleaned = html.replace(/<script\b[^>]*>[^<]*<\/script>/gi, (match) => {
-        scriptTags.push(match)
-        return ''
-      })
+      const cleaned = html
+        .replace(/^[ \t]*<script\b[^>]*>[^<]*<\/script>[ \t]*\n/gim, (match) => {
+          scriptTags.push(match.trim())
+          return ''
+        })
+        .replace(/^[ \t]+\n/gm, '')
 
       if (scriptTags.length === 0) return html
 
-      // </body>直前に挿入
-      return cleaned.replace('</body>', `${scriptTags.join('\n    ')}\n  </body>`)
+      // </body>直前に挿入（body 直下の要素と同じ4スペース）
+      return cleaned.replace(/[ \t]*<\/body>/, `${scriptTags.map(tag => `    ${tag}`).join('\n')}\n  </body>`)
     },
   }
 }

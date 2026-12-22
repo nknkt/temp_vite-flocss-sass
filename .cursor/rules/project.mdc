@@ -1,0 +1,106 @@
+---
+description: Project guide (template — rename and fill in per project)
+alwaysApply: true
+---
+
+# %PROJECT_NAME%
+
+%PROJECT_NAME% の確定事項・実装ルールの正本。確認が取れた内容だけ書く。
+共通の規約（デザイン再現・フロント規約・会話ルール）は dotfiles 側の rules を正とする。
+
+## ドキュメントの役割
+
+| ファイル | 役割 |
+| --- | --- |
+| **このファイル（mdc）** | **確定事項・実装ルールの正本**。確認が取れた内容だけ書く |
+| `.vscode/今止めているもの.md` | **現在地／着手待ち**。着手・待ち・やらないの増減だけ。作業ログは書かない |
+| `.vscode/ディレクターへ確認すること.md` | 未確認メモ（**人間用。編集しない**） |
+| `.vscode/実装チェックリスト.md` | 実装 Todo（**人間用。編集しない**） |
+| `.vscode/公開前チェックリスト.md` | 公開前チェック（**人間用。編集しない**） |
+
+---
+
+## 確定事項
+
+<!-- 案件で確定した内容だけを追記する。決まっていない項目は書かない -->
+
+### スコープ
+- （確定後に追記）
+
+### フロント境界（CMS / API）
+- （確定後に追記）
+
+### デザイン / アセット
+- 計測用スライスは `.vscode/` 配下のみ
+- 画像置き場: （確定後に追記）
+- 画像ソースは jpg / png 等。WebP 化はビルドで行う。リポジトリに最初から `.webp` を置かない
+
+### レスポンシブ
+- ブレークポイント: （確定後に追記）
+- root rem: PC `calc(100vw * 10 / 1600)`／SP `calc(100vw * 10 / 390)`（テンプレート初期値。案件のデザイン幅に合わせて更新）
+
+### インフラ / 解析
+- デプロイ: Apache SSI
+- header / footer / gtm-head / gtm-body / fonts は SSI
+
+### ヘッダー / ナビ / フッター
+- （確定後に追記）
+
+### 作らないもの
+- （確定後に追記）
+
+---
+
+## 技術スタック
+
+| 項目 | 内容 |
+| --- | --- |
+| ビルド | Vite 6 |
+| CSS | SCSS（FLOCSS） |
+| JS | Vanilla ES Modules |
+| パッケージ | pnpm |
+| デプロイ | Apache SSI |
+
+---
+
+## 案件の実装ルール
+
+- `foundation/_base.scss` の `body` の値（`line-height` / `letter-spacing` 等）を確定・変更したら、ここに具体値を追記する
+
+### FLOCSS
+
+```
+styles/
+ foundation/
+ global/
+ layout/
+ object/
+ components/
+ project/
+ pages/
+ utility/
+```
+
+### クラス / id 命名
+- ページ振り分けはファイルパス（`object/pages/{page}/`）。クラス名にページ名を入れない
+- ブロック名は lowerCamelCase（例: `p-firstView`）。`mv` / `hero` など汎用セクション語は使わない
+- 要素も複数語なら camel（例: `p-firstView__scrollText`）
+- `p-` / `c-` / `l-` / `u-` はクラス専用。`id` には付けない
+- Markuplint の `class-naming` は camel 許可
+
+### JS
+
+```
+scripts/
+ common.js
+ pages/{page}/
+ modules/utils/
+ modules/optional/
+```
+
+---
+
+## 触ってはいけないこと
+
+- 人間用 MD（`ディレクターへ確認すること.md` / `実装チェックリスト.md` / `公開前チェックリスト.md`）の編集
+- `今止めているもの.md` は、着手・完了・待ち・現在地が変わったときだけ更新する。決定内容・経緯は書かず、確定方針はこの mdc へ書く

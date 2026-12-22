@@ -34,11 +34,11 @@ export default class ScrollBackgroundScale {
 
     // オプション設定
     this.options = {
-      lenis: null,                                    // Lenisインスタンス
-      minScale: !isNaN(dataMinScale) ? dataMinScale : 1,    // 最小スケール
-      maxScale: !isNaN(dataMaxScale) ? dataMaxScale : 1.2,  // 最大スケール
-      cssVariable: '--scale',                         // CSS変数名
-      ...options
+      lenis: null, // Lenisインスタンス
+      minScale: !isNaN(dataMinScale) ? dataMinScale : 1, // 最小スケール
+      maxScale: !isNaN(dataMaxScale) ? dataMaxScale : 1.2, // 最大スケール
+      cssVariable: '--scale', // CSS変数名
+      ...options,
     }
 
     this.init()
@@ -61,9 +61,7 @@ export default class ScrollBackgroundScale {
     }
 
     // 初期スクロール位置で実行
-    const initialScroll = this.options.lenis
-      ? this.options.lenis.scroll
-      : window.scrollY
+    const initialScroll = this.options.lenis ? this.options.lenis.scroll : window.scrollY
     this.handleScroll(initialScroll)
   }
 
@@ -76,13 +74,10 @@ export default class ScrollBackgroundScale {
 
     // 要素が画面内に入った時の進行度を計算
     const scrollRange = elementHeight + windowHeight
-    const scrollProgress = Math.max(0, Math.min(1,
-      (scrollY + windowHeight - elementTop) / scrollRange
-    ))
+    const scrollProgress = Math.max(0, Math.min(1, (scrollY + windowHeight - elementTop) / scrollRange))
 
     // スケール値を計算
-    const scale = this.options.minScale +
-      (this.options.maxScale - this.options.minScale) * scrollProgress
+    const scale = this.options.minScale + (this.options.maxScale - this.options.minScale) * scrollProgress
 
     // CSS変数を更新
     this.element.style.setProperty(this.options.cssVariable, scale)

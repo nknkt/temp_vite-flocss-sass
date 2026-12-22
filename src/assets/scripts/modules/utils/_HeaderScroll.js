@@ -22,7 +22,7 @@ export default class HeaderScroll {
       hideOnScroll: options.hideOnScroll || false,
       hideThreshold: options.hideThreshold || 200,
       hiddenClass: options.hiddenClass || 'is-hidden',
-      hideDelay: options.hideDelay || 300
+      hideDelay: options.hideDelay || 300,
     }
 
     this.lastScrollY = 0

@@ -1,14 +1,14 @@
 /**
  * Modal - 基本的なモーダル実装
  * Lenis対応、ESCキーで閉じる、オーバーレイクリックで閉じるなどの基本機能を搭載
- * 
+ *
  * @example 基本的な使い方
  * const modal = new Modal({
  *   trigger: '.js-modalTrigger',
  *   modal: '.js-modal',
  *   close: '.js-modalClose'
  * })
- * 
+ *
  * @example Lenis対応
  * const modal = new Modal({
  *   trigger: '.js-modalTrigger',
@@ -16,7 +16,7 @@
  *   close: '.js-modalClose',
  *   lenis: lenisInstance
  * })
- * 
+ *
  * @example 複数モーダル
  * const modals = Modal.initAll({
  *   trigger: '.js-modalTrigger',
@@ -28,17 +28,17 @@ export default class Modal {
   constructor(options = {}) {
     // オプション設定
     this.options = {
-      trigger: null,                    // トリガーボタンのセレクタまたは要素
-      modal: null,                      // モーダル要素のセレクタまたは要素
-      close: null,                      // 閉じるボタンのセレクタ
-      lenis: null,                      // Lenisインスタンス
-      openClass: 'is-open',            // モーダルを開いた時のクラス
-      closeOnOverlay: true,            // オーバーレイクリックで閉じる
-      closeOnEsc: true,                // ESCキーで閉じる
-      preventScroll: true,             // body のスクロールを無効化
-      onOpen: null,                    // 開いた時のコールバック
-      onClose: null,                   // 閉じた時のコールバック
-      ...options
+      trigger: null, // トリガーボタンのセレクタまたは要素
+      modal: null, // モーダル要素のセレクタまたは要素
+      close: null, // 閉じるボタンのセレクタ
+      lenis: null, // Lenisインスタンス
+      openClass: 'is-open', // モーダルを開いた時のクラス
+      closeOnOverlay: true, // オーバーレイクリックで閉じる
+      closeOnEsc: true, // ESCキーで閉じる
+      preventScroll: true, // body のスクロールを無効化
+      onOpen: null, // 開いた時のコールバック
+      onClose: null, // 閉じた時のコールバック
+      ...options,
     }
 
     // 要素取得
@@ -66,7 +66,7 @@ export default class Modal {
   init() {
     // トリガーボタンのイベント
     if (this.trigger) {
-      this.trigger.addEventListener('click', (e) => {
+      this.trigger.addEventListener('click', e => {
         e.preventDefault()
         this.open()
       })
@@ -81,7 +81,7 @@ export default class Modal {
 
     // オーバーレイクリックで閉じる
     if (this.options.closeOnOverlay) {
-      this.modal.addEventListener('click', (e) => {
+      this.modal.addEventListener('click', e => {
         if (e.target === this.modal) {
           this.close()
         }
@@ -90,7 +90,7 @@ export default class Modal {
 
     // ESCキーで閉じる
     if (this.options.closeOnEsc) {
-      document.addEventListener('keydown', (e) => {
+      document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && this.modal.classList.contains(this.options.openClass)) {
           this.close()
         }
@@ -157,7 +157,7 @@ export default class Modal {
     const triggers = document.querySelectorAll(options.trigger)
     const instances = []
 
-    triggers.forEach((trigger) => {
+    triggers.forEach(trigger => {
       // data-modal-target属性からモーダルを取得
       const modalTarget = trigger.dataset.modalTarget
       if (!modalTarget) return
@@ -168,7 +168,7 @@ export default class Modal {
       const instance = new Modal({
         ...options,
         trigger,
-        modal
+        modal,
       })
 
       instances.push(instance)

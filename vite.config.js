@@ -19,17 +19,17 @@ const ROOT_DIR = 'src'
 
 // WebP変換から除外する画像（OGP画像、QRコードなど）
 const WEBP_EXCLUDE = [
-  'og.png',                // OG画像
+  'og.png', // OG画像
   // 'qr-*.png',           // QRコード等も必要に応じて追加
   // 'favicon.ico',        // faviconも除外する場合
 ]
 
 // PurgeCSS設定（未使用CSSの削除）
-const PURGECSS_ENABLED = false  // デフォルトはOFF（大規模プロジェクトで有効化を推奨）
+const PURGECSS_ENABLED = false // デフォルトはOFF（大規模プロジェクトで有効化を推奨）
 const PURGECSS_SAFELIST = [
-  /^js-/,                  // JS用クラス（js-から始まるクラスを保護）
-  /^is-/,                  // 状態クラス（is-active, is-openなど）
-  /^has-/,                 // 状態クラス（has-error, has-childrenなど）
+  /^js-/, // JS用クラス（js-から始まるクラスを保護）
+  /^is-/, // 状態クラス（is-active, is-openなど）
+  /^has-/, // 状態クラス（has-error, has-childrenなど）
 ]
 
 // ========================
@@ -96,15 +96,16 @@ export default defineConfig({
       exclude: WEBP_EXCLUDE, // WebPに変換しない画像（上部で設定）
     }),
     // ビルド時に未使用CSSを削除（デフォルトOFF）
-    ...(PURGECSS_ENABLED ? [PurgeCSS({
-      content: [
-        `${ROOT_DIR}/**/*.html`,
-        `${ROOT_DIR}/**/*.js`,
-      ],
-      safelist: {
-        standard: PURGECSS_SAFELIST,
-      },
-    })] : []),
+    ...(PURGECSS_ENABLED
+      ? [
+          PurgeCSS({
+            content: [`${ROOT_DIR}/**/*.html`, `${ROOT_DIR}/**/*.js`],
+            safelist: {
+              standard: PURGECSS_SAFELIST,
+            },
+          }),
+        ]
+      : []),
   ],
   base: BASE_PATH,
   root: ROOT_DIR,
@@ -145,12 +146,8 @@ export default defineConfig({
         },
         entryFileNames: scriptFileName,
         chunkFileNames: scriptFileName,
-        manualChunks: (id) => {
-          if (
-            id.includes('scripts/common.js') ||
-            id.includes('scripts/modules/') ||
-            id.includes('node_modules/')
-          ) {
+        manualChunks: id => {
+          if (id.includes('scripts/common.js') || id.includes('scripts/modules/') || id.includes('node_modules/')) {
             return 'common'
           }
         },

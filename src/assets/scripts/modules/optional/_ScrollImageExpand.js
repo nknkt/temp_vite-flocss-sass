@@ -27,15 +27,15 @@ export default class ScrollImageExpand {
 
     // オプション設定
     this.options = {
-      lenis: null,                          // Lenisインスタンス
-      startOffset: 0,                       // 拡大開始位置（px）
-      endOffset: window.innerHeight,        // 拡大終了位置（px）
-      minScale: 1,                          // 最小拡大率
-      maxScale: 1.5,                        // 最大拡大率
-      fixedClass: 'is-fixed',              // 固定表示時のクラス
-      expandedClass: 'is-expanded',        // 拡大完了時のクラス
-      imageSelector: 'img',                 // 画像要素のセレクタ
-      ...options
+      lenis: null, // Lenisインスタンス
+      startOffset: 0, // 拡大開始位置（px）
+      endOffset: window.innerHeight, // 拡大終了位置（px）
+      minScale: 1, // 最小拡大率
+      maxScale: 1.5, // 最大拡大率
+      fixedClass: 'is-fixed', // 固定表示時のクラス
+      expandedClass: 'is-expanded', // 拡大完了時のクラス
+      imageSelector: 'img', // 画像要素のセレクタ
+      ...options,
     }
 
     this.image = this.element.querySelector(this.options.imageSelector)
@@ -62,9 +62,7 @@ export default class ScrollImageExpand {
     }
 
     // 初期スクロール位置で実行
-    const initialScroll = this.options.lenis
-      ? this.options.lenis.scroll
-      : window.scrollY
+    const initialScroll = this.options.lenis ? this.options.lenis.scroll : window.scrollY
     this.handleScroll(initialScroll)
   }
 
@@ -80,14 +78,10 @@ export default class ScrollImageExpand {
     }
 
     // トリガー範囲内での進行度を計算（0〜1）
-    const progress = Math.min(
-      (scrollY - triggerStart) / (triggerEnd - triggerStart),
-      1
-    )
+    const progress = Math.min((scrollY - triggerStart) / (triggerEnd - triggerStart), 1)
 
     // 拡大率を計算
-    const scale = this.options.minScale +
-      (this.options.maxScale - this.options.minScale) * progress
+    const scale = this.options.minScale + (this.options.maxScale - this.options.minScale) * progress
 
     // transformを適用
     this.image.style.transform = `scale(${scale})`

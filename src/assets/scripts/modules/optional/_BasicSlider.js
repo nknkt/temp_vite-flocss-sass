@@ -53,9 +53,7 @@ import Splide from '@splidejs/splide'
  */
 export default class BasicSlider {
   constructor(selector, options = {}) {
-    this.slider = typeof selector === 'string'
-      ? document.querySelector(selector)
-      : selector
+    this.slider = typeof selector === 'string' ? document.querySelector(selector) : selector
 
     if (!this.slider) return
 
@@ -74,7 +72,7 @@ export default class BasicSlider {
       keyboard: true,
       pauseOnHover: true,
       pauseOnFocus: true,
-      ...this.options
+      ...this.options,
     }
 
     this.splide = new Splide(this.slider, defaultOptions)

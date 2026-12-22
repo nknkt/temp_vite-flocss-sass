@@ -13,7 +13,7 @@ export default class HorizontalScroll {
     this.options = {
       containerSelector: options.containerSelector || '.js-horizontalScroll',
       trackSelector: options.trackSelector || '.js-horizontalTrack',
-      disabledBodyClass: options.disabledBodyClass || 'is-navOpen'
+      disabledBodyClass: options.disabledBodyClass || 'is-navOpen',
     }
 
     this.tracks = []
@@ -33,7 +33,7 @@ export default class HorizontalScroll {
       this.tracks.push({
         container,
         track,
-        currentX: 0
+        currentX: 0,
       })
     })
 

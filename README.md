@@ -5,14 +5,14 @@ Vite + SCSS（FLOCSS）のフロントエンドスターターテンプレート
 
 ## 技術スタック
 
-| カテゴリ | 採用技術 |
-| --- | --- |
-| ビルドツール | Vite 6 |
-| CSS | SCSS（FLOCSS アーキテクチャ） |
-| JavaScript | Vanilla JS（ES Modules） |
-| パッケージマネージャー | pnpm |
-| スムーズスクロール | Lenis |
-| Lint / Format | ESLint / Stylelint / Prettier / html-validate / Markuplint |
+| カテゴリ               | 採用技術                                                   |
+| ---------------------- | ---------------------------------------------------------- |
+| ビルドツール           | Vite 6                                                     |
+| CSS                    | SCSS（FLOCSS アーキテクチャ）                              |
+| JavaScript             | Vanilla JS（ES Modules）                                   |
+| パッケージマネージャー | pnpm                                                       |
+| スムーズスクロール     | Lenis                                                      |
+| Lint / Format          | ESLint / Stylelint / Prettier / html-validate / Markuplint |
 
 ---
 
@@ -136,9 +136,7 @@ import '../../styles/object/pages/hoge/_index.scss'
 OGP 画像など変換から除外したいファイルは `vite.config.js` の `WEBP_EXCLUDE` に追加してください。
 
 ```javascript
-const WEBP_EXCLUDE = [
-  'og.png',
-]
+const WEBP_EXCLUDE = ['og.png']
 ```
 
 ### 下層ページの自動エントリー登録
@@ -163,31 +161,31 @@ const PURGECSS_ENABLED = true
 
 ### utils（汎用）
 
-| ファイル | 概要 |
-| --- | --- |
-| `_Accordion.js` | アコーディオン |
-| `_AnchorScroll.js` | アンカースクロール |
-| `_HamburgerMenu.js` | ハンバーガーメニュー |
-| `_HeaderScroll.js` | スクロール時ヘッダー制御 |
-| `_LoadingAnimation.js` | ローディングアニメーション |
-| `_PageTop.js` | ページトップボタン |
-| `_ScrollActive.js` | スクロール位置によるクラス付与 |
-| `_SubMenu.js` | サブメニュー |
+| ファイル               | 概要                           |
+| ---------------------- | ------------------------------ |
+| `_Accordion.js`        | アコーディオン                 |
+| `_AnchorScroll.js`     | アンカースクロール             |
+| `_HamburgerMenu.js`    | ハンバーガーメニュー           |
+| `_HeaderScroll.js`     | スクロール時ヘッダー制御       |
+| `_LoadingAnimation.js` | ローディングアニメーション     |
+| `_PageTop.js`          | ページトップボタン             |
+| `_ScrollActive.js`     | スクロール位置によるクラス付与 |
+| `_SubMenu.js`          | サブメニュー                   |
 
 ### optional（必要に応じて使用）
 
-| ファイル | 概要 |
-| --- | --- |
-| `_BasicSlider.js` | 基本スライダー（Splide） |
-| `_GSAPHorizontalScroll.js` | GSAP 横スクロール |
-| `_HorizontalScroll.js` | 横スクロール |
-| `_HueRotate.js` | 色相アニメーション |
-| `_Modal.js` | モーダル |
-| `_ParallaxScroll.js` | パララックス |
+| ファイル                    | 概要                       |
+| --------------------------- | -------------------------- |
+| `_BasicSlider.js`           | 基本スライダー（Splide）   |
+| `_GSAPHorizontalScroll.js`  | GSAP 横スクロール          |
+| `_HorizontalScroll.js`      | 横スクロール               |
+| `_HueRotate.js`             | 色相アニメーション         |
+| `_Modal.js`                 | モーダル                   |
+| `_ParallaxScroll.js`        | パララックス               |
 | `_ScrollBackgroundScale.js` | スクロール連動背景スケール |
-| `_ScrollImageExpand.js` | スクロール連動画像拡大 |
-| `_ScrollImageSwitcher.js` | スクロール連動画像切り替え |
-| `_ScrollTextReveal.js` | テキストリビール |
+| `_ScrollImageExpand.js`     | スクロール連動画像拡大     |
+| `_ScrollImageSwitcher.js`   | スクロール連動画像切り替え |
+| `_ScrollTextReveal.js`      | テキストリビール           |
 
 ---
 
@@ -207,12 +205,12 @@ const PURGECSS_ENABLED = true
 
 HTML 内のプレースホルダーは手動またはスクリプトで置き換えてください。
 
-| 変数 | 用途 |
-| --- | --- |
-| `%TITLE%` | ページタイトル |
+| 変数            | 用途                   |
+| --------------- | ---------------------- |
+| `%TITLE%`       | ページタイトル         |
 | `%DESCRIPTION%` | メタディスクリプション |
-| `%URL%` | 正規 URL |
-| `%SITE_NAME%` | サイト名 |
+| `%URL%`         | 正規 URL               |
+| `%SITE_NAME%`   | サイト名               |
 
 各ページの LCP 画像は `<link rel="preload">` に実際のパスを指定してください。
 

@@ -27,7 +27,7 @@ export default class LoadingAnimation {
       completeEventName: options.completeEventName || 'loadingComplete',
       resetScrollPosition: options.resetScrollPosition !== undefined ? options.resetScrollPosition : true,
       showOnce: options.showOnce || false,
-      storageKey: options.storageKey || 'loadingShown'
+      storageKey: options.storageKey || 'loadingShown',
     }
 
     this.loadingElements = document.querySelectorAll(this.options.loadingSelector)

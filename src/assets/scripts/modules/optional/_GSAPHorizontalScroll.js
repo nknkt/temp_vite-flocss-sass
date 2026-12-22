@@ -33,16 +33,16 @@ export default class GSAPHorizontalScroll {
 
     // オプション設定
     this.options = {
-      trackSelector: '.js-horizontalTrack',     // スクロールするトラック要素
-      progressBarSelector: null,                 // プログレスバー（nullで無効）
-      wrapperElement: null,                      // ピン固定する要素（nullの場合は親要素）
-      topOffset: 170,                            // 固定開始位置（px）
-      topOffsetMax: 300,                         // 高解像度時の最大オフセット
-      topOffsetViewportThreshold: 1080,          // オフセット増加開始の画面高さ
-      breakpoint: 768,                           // SP無効化ブレークポイント
-      scrub: 1,                                  // スクロール追従速度
-      lenis: null,                               // Lenisインスタンス
-      ...options
+      trackSelector: '.js-horizontalTrack', // スクロールするトラック要素
+      progressBarSelector: null, // プログレスバー（nullで無効）
+      wrapperElement: null, // ピン固定する要素（nullの場合は親要素）
+      topOffset: 170, // 固定開始位置（px）
+      topOffsetMax: 300, // 高解像度時の最大オフセット
+      topOffsetViewportThreshold: 1080, // オフセット増加開始の画面高さ
+      breakpoint: 768, // SP無効化ブレークポイント
+      scrub: 1, // スクロール追従速度
+      lenis: null, // Lenisインスタンス
+      ...options,
     }
 
     this.track = this.container.querySelector(this.options.trackSelector)
@@ -83,9 +83,9 @@ export default class GSAPHorizontalScroll {
           top: 0,
           left: 0,
           width: window.innerWidth,
-          height: window.innerHeight
+          height: window.innerHeight,
         }
-      }
+      },
     })
 
     this.setupHorizontalScroll()
@@ -112,11 +112,11 @@ export default class GSAPHorizontalScroll {
       pinSpacing: true,
       scrub: this.options.scrub,
       invalidateOnRefresh: true,
-      onUpdate: (self) => {
+      onUpdate: self => {
         const progress = self.progress
         const x = progress * maxScroll
         this.track.style.transform = `translateX(-${x}px)`
-      }
+      },
     })
   }
 
@@ -133,10 +133,10 @@ export default class GSAPHorizontalScroll {
       end: () => `+=${this.track.scrollWidth - this.track.clientWidth}`,
       scrub: this.options.scrub,
       invalidateOnRefresh: true,
-      onUpdate: (self) => {
+      onUpdate: self => {
         const progress = self.progress * 100
         progressFill.style.width = `${progress}%`
-      }
+      },
     })
   }
 
@@ -154,7 +154,7 @@ export default class GSAPHorizontalScroll {
   }
 
   handleResize() {
-    this.mql.addEventListener('change', (e) => {
+    this.mql.addEventListener('change', e => {
       if (e.matches) {
         // SPに切り替わった場合、ScrollTriggerを無効化
         this.destroy()

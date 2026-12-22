@@ -2,11 +2,11 @@
  * ScrollTextReveal - スクロール連動テキストアニメーション
  * テキストを1文字ずつ順番にフェードインさせる
  * デザイナーに人気のエフェクト
- * 
+ *
  * @example
  * const textReveal = new ScrollTextReveal('.js-textReveal')
  * textReveal.animate()
- * 
+ *
  * @example カスタム設定
  * const textReveal = new ScrollTextReveal('.js-textReveal', {
  *   startOpacity: 0,
@@ -24,15 +24,15 @@ export default class ScrollTextReveal {
 
     // オプション設定
     this.options = {
-      startOpacity: 0.2,      // 初期透明度
-      endOpacity: 1,          // 最終透明度
-      startPoint: 0.9,        // アニメーション開始位置（画面の何%）
-      endPoint: 0.5,          // アニメーション終了位置（画面の何%）
-      progressExtend: 1.3,    // 進行度の拡張率（最後の文字まで確実に1になるように）
-      charDuration: 0.3,      // 各文字のアニメーション期間（0-1の範囲）
-      charClass: 'js-char',   // 文字に付与するクラス名
-      preserveSpaces: true,   // スペースや改行を保持するか
-      ...options
+      startOpacity: 0.2, // 初期透明度
+      endOpacity: 1, // 最終透明度
+      startPoint: 0.9, // アニメーション開始位置（画面の何%）
+      endPoint: 0.5, // アニメーション終了位置（画面の何%）
+      progressExtend: 1.3, // 進行度の拡張率（最後の文字まで確実に1になるように）
+      charDuration: 0.3, // 各文字のアニメーション期間（0-1の範囲）
+      charClass: 'js-char', // 文字に付与するクラス名
+      preserveSpaces: true, // スペースや改行を保持するか
+      ...options,
     }
   }
 
@@ -87,8 +87,8 @@ export default class ScrollTextReveal {
           const clampedCharProgress = Math.min(Math.max(charProgress, 0), 1)
 
           // 透明度を計算
-          const opacity = this.options.startOpacity + 
-            (this.options.endOpacity - this.options.startOpacity) * clampedCharProgress
+          const opacity =
+            this.options.startOpacity + (this.options.endOpacity - this.options.startOpacity) * clampedCharProgress
           char.style.opacity = String(opacity)
         })
       }

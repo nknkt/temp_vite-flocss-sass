@@ -27,18 +27,19 @@ export default class HueRotate {
 
     // オプション設定
     this.options = {
-      elementSelector: '.js-hueRotate',     // 監視する要素
-      targetSelector: null,                  // 色を適用する子要素（nullの場合は自身）
-      colors: [                              // 補間する色の配列 [R, G, B]
-        [255, 200, 150],                     // オレンジ
-        [150, 220, 180],                     // グリーン
-        [200, 180, 240]                      // パープル
+      elementSelector: '.js-hueRotate', // 監視する要素
+      targetSelector: null, // 色を適用する子要素（nullの場合は自身）
+      colors: [
+        // 補間する色の配列 [R, G, B]
+        [255, 200, 150], // オレンジ
+        [150, 220, 180], // グリーン
+        [200, 180, 240], // パープル
       ],
-      opacity: 0.5,                          // 色の不透明度
-      cssVariable: '--color',                // CSS変数名
-      startOffset: 0.8,                      // アニメーション開始位置（0-1）
-      endOffset: 0.2,                        // アニメーション終了位置（0-1）
-      ...options
+      opacity: 0.5, // 色の不透明度
+      cssVariable: '--color', // CSS変数名
+      startOffset: 0.8, // アニメーション開始位置（0-1）
+      endOffset: 0.2, // アニメーション終了位置（0-1）
+      ...options,
     }
 
     this.elements = document.querySelectorAll(this.options.elementSelector)
@@ -89,16 +90,11 @@ export default class HueRotate {
         const b = Math.round(currentColor[2] + (nextColor[2] - currentColor[2]) * segmentProgress)
 
         // 対象要素を取得
-        const target = this.options.targetSelector
-          ? element.querySelector(this.options.targetSelector)
-          : element
+        const target = this.options.targetSelector ? element.querySelector(this.options.targetSelector) : element
 
         // CSS変数として色を設定
         if (target) {
-          target.style.setProperty(
-            this.options.cssVariable,
-            `rgba(${r}, ${g}, ${b}, ${this.options.opacity})`
-          )
+          target.style.setProperty(this.options.cssVariable, `rgba(${r}, ${g}, ${b}, ${this.options.opacity})`)
         }
       }
     })
